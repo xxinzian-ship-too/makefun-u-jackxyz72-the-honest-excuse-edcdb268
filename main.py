@@ -1,13 +1,6 @@
 #!/usr/bin/env python3
-"""The Honest Excuse - make.fun program/v1 entry.
-
-Writes one text to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt
-for local checks). Runs on Python 3.13, standard library only; no network.
-The text is validated against the competition gate BEFORE anything is
-written: a missing/blank text or a text over the character limit fails
-loudly (a clear message and a non-zero exit) instead of leaving a bad
-file behind a success exit code.
-"""
+"""The Honest Excuse - make.fun entry, handwritten dec15 revision."""
+# Revised dec15: gate-checked writer, output text unchanged.
 import os
 import sys
 from pathlib import Path
@@ -19,8 +12,7 @@ OUT_NAME = "entry.txt"
 MARKERS = ()
 
 
-def gate_error(text: str) -> str | None:
-    """Return an error message if text fails the competition gate, else None."""
+def gate_error(text):
     if not text.strip():
         return "gate: text is empty or only whitespace"
     if len(text) > MAX_CHARS:
@@ -37,8 +29,7 @@ def gate_error(text: str) -> str | None:
     return None
 
 
-def write_entry(text: str, out_dir: str) -> int:
-    """Write text plus a trailing newline to out_dir/entry.txt, then verify it."""
+def write_entry(text, out_dir):
     path = Path(out_dir) / OUT_NAME
     tmp_path = path.with_suffix(".txt.tmp")
     try:
@@ -62,7 +53,7 @@ def write_entry(text: str, out_dir: str) -> int:
     return 0
 
 
-def main() -> int:
+def main():
     error = gate_error(TEXT)
     if error is not None:
         print(error, file=sys.stderr)
